@@ -1,0 +1,51 @@
+{
+  "note": "内置模型快照。仅在【实时探测失败且本地在线缓存不存在】时作为兜底清单使用，界面上会标注“来自内置目录，非实时”。字段含义：reasoning=是否支持思考，temperature=是否支持温度控制，efforts=支持的强度档位（从低到高），budgetMin/budgetMax=思考预算区间。可随时手工增删，不影响程序逻辑。",
+  "providers": {
+    "deepseek": [
+      { "id": "deepseek-chat", "name": "DeepSeek Chat", "reasoning": false, "temperature": true, "context": 65536 },
+      { "id": "deepseek-reasoner", "name": "DeepSeek Reasoner", "reasoning": true, "temperature": false, "context": 65536, "efforts": ["low", "medium", "high", "max"] }
+    ],
+    "qwen": [
+      { "id": "qwen-max", "name": "通义千问 Max", "reasoning": false, "temperature": true },
+      { "id": "qwen-plus", "name": "通义千问 Plus", "reasoning": false, "temperature": true },
+      { "id": "qwen-turbo", "name": "通义千问 Turbo", "reasoning": false, "temperature": true },
+      { "id": "qwen3-max", "name": "通义千问3 Max", "reasoning": true, "temperature": true, "budgetMin": 1, "budgetMax": 32768 }
+    ],
+    "glm": [
+      { "id": "glm-4-plus", "name": "GLM-4 Plus", "reasoning": false, "temperature": true },
+      { "id": "glm-4-flash", "name": "GLM-4 Flash", "reasoning": false, "temperature": true },
+      { "id": "glm-4.6", "name": "GLM-4.6", "reasoning": true, "temperature": true }
+    ],
+    "kimi": [
+      { "id": "moonshot-v1-8k", "name": "Moonshot v1 8K", "reasoning": false, "temperature": true, "context": 8192 },
+      { "id": "moonshot-v1-32k", "name": "Moonshot v1 32K", "reasoning": false, "temperature": true, "context": 32768 },
+      { "id": "moonshot-v1-128k", "name": "Moonshot v1 128K", "reasoning": false, "temperature": true, "context": 131072 }
+    ],
+    "minimax": [
+      { "id": "MiniMax-Text-01", "name": "MiniMax Text 01", "reasoning": false, "temperature": true }
+    ],
+    "openai": [
+      { "id": "gpt-4o", "name": "GPT-4o", "reasoning": false, "temperature": true, "context": 131072 },
+      { "id": "gpt-4o-mini", "name": "GPT-4o mini", "reasoning": false, "temperature": true, "context": 131072 },
+      { "id": "gpt-4.1", "name": "GPT-4.1", "reasoning": false, "temperature": true },
+      { "id": "o3-mini", "name": "o3-mini", "reasoning": true, "temperature": false, "efforts": ["low", "medium", "high"] }
+    ],
+    "gemini": [
+      { "id": "gemini-2.5-flash", "name": "Gemini 2.5 Flash", "reasoning": true, "temperature": true, "budgetMin": 0, "budgetMax": 24576 },
+      { "id": "gemini-2.5-pro", "name": "Gemini 2.5 Pro", "reasoning": true, "temperature": true, "budgetMin": 128, "budgetMax": 32768 }
+    ],
+    "gemini-compat": [
+      { "id": "gemini-2.5-flash", "name": "Gemini 2.5 Flash", "reasoning": true, "temperature": true },
+      { "id": "gemini-2.5-pro", "name": "Gemini 2.5 Pro", "reasoning": true, "temperature": true }
+    ],
+    "anthropic": [
+      { "id": "claude-sonnet-4-20250514", "name": "Claude Sonnet 4", "reasoning": true, "temperature": true, "budgetMin": 1024, "budgetMax": 32000 },
+      { "id": "claude-3-5-sonnet-latest", "name": "Claude 3.5 Sonnet", "reasoning": true, "temperature": true, "budgetMin": 1024, "budgetMax": 32000 },
+      { "id": "claude-3-5-haiku-latest", "name": "Claude 3.5 Haiku", "reasoning": false, "temperature": true }
+    ],
+    "anthropic-compat": [
+      { "id": "claude-sonnet-4-20250514", "name": "Claude Sonnet 4", "reasoning": false, "temperature": true },
+      { "id": "claude-3-5-sonnet-latest", "name": "Claude 3.5 Sonnet", "reasoning": false, "temperature": true }
+    ]
+  }
+}

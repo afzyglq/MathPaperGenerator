@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <ApplicationIcon>installer\app_icon.ico</ApplicationIcon>
+    <AssemblyTitle>数学试卷生成工具</AssemblyTitle>
+    <Company>MathPaperGenerator</Company>
+    <Product>数学试卷生成工具</Product>
+    <Version>1.0.0.0</Version>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="WpfMath" Version="2.1.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      ⚠️ 子目录里放着**别的工程**时，必须在这里显式排除。
+
+      SDK 默认的 **/*.cs 通配会把子目录里的代码也算进本工程，于是 Core 与 Mobile 的类型
+      会在本工程里被"再定义"一遍，与通过 ProjectReference 引入的同名类型冲突，
+      报出成百上千个 CS0101（类型已包含定义）——本项目曾因一个误克隆的目录产生 1220 个此类错误。
+
+      排除后本工程只编译根目录与 Editor/Services/GeometryEditor/GeometryEditor3D/Themes 下的代码，
+      Core 的内容一律通过 ProjectReference 引入。
+    -->
+    <Compile Remove="tests\**" />
+    <None Remove="tests\**" />
+    <Page Remove="tests\**" />
+
+    <Compile Remove="Core\**" />
+    <None Remove="Core\**" />
+    <Page Remove="Core\**" />
+
+    <Compile Remove="Mobile\**" />
+    <None Remove="Mobile\**" />
+    <Page Remove="Mobile\**" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 平台无关内核：几何、脚本、曲面、文档 IR、AI 与 LaTeX 规范化都在里面 -->
+    <ProjectReference Include="Core\MathPaperGenerator.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 内置模型快照：实时探测失败且无在线缓存时作为兜底清单（离线可用） -->
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- 让测试工程能直接验证内部解析/映射逻辑，避免为了测试而放宽访问修饰符 -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>MathPaperGenerator.Tests</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+</Project>

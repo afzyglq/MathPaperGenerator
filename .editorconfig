@@ -1,0 +1,29 @@
+# MathPaperGenerator 代码风格约定
+#
+# 只写无争议的格式项：统一编码、缩进与行尾，避免不同编辑器之间反复产生无关 diff。
+# 刻意**不设置**任何分析器严重级别（如 dotnet_diagnostic.*.severity）——
+# 本项目当前的目标是"编译告警清零"，若在此处把某些诊断升级为告警会与之互相干扰。
+
+root = true
+
+[*]
+charset = utf-8
+end_of_line = crlf
+insert_final_newline = true
+trim_trailing_whitespace = true
+
+[*.{cs,xaml}]
+indent_style = space
+indent_size = 4
+
+[*.{csproj,props,targets,json,iss,config}]
+indent_style = space
+indent_size = 2
+
+[*.ps1]
+indent_style = space
+indent_size = 4
+
+# Markdown 里"行尾两个空格"是换行语法，必须保留
+[*.md]
+trim_trailing_whitespace = false

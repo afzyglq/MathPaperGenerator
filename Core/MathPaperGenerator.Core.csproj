@@ -1,0 +1,71 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!--
+      平台无关内核：桌面端（WPF）与手机端（Avalonia/Android）共用。
+      目标框架刻意用 net8.0 而不是 net8.0-windows —— 它必须能在 Android 上引用。
+    -->
+    <TargetFramework>net8.0</TargetFramework>
+    <Nullable>enable</Nullable>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <RootNamespace>MathPaperGenerator</RootNamespace>
+
+    <!--
+      ⚠️ 本工程**绝不能**引用 WPF（不要加 UseWPF，不要引用 WindowsBase/PresentationCore）。
+      一旦引用，手机端就无法复用，整个分层也就白做了。
+      所有平台相关的绘制都留在两端各自的"绘制后端"里，Core 只发射图元。
+    -->
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!--
+      沿用原有命名空间（程序集名与命名空间解耦）：文件只是换了目录，
+      主工程的调用点一行都不用改，改动面压到零。
+    -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>MathPaperGenerator.Tests</_Parameter1>
+    </AssemblyAttribute>
+
+    <!--
+      ⚠️ 桌面主工程这一条是**必需**的，不是顺手加的。
+
+      3D 子系统里有一批 `internal static` 的实现级助手（`SnapSettings.Format`、
+      `TransformGizmo.Distance` / `DistanceToPolyline` 等）被桌面端调用。
+      这些文件搬进 Core 之后，`internal` 就只对 Core 自身可见了 ——
+      而 C# 对"不可访问的成员"报的是**「类型不包含该成员的定义」**，
+      于是表现为多达 78 个"成员不存在"的错误，完全看不出真正原因是不在同一个程序集里。
+
+      声明友元程序集而不是把这些成员改成 public：它们本来就是实现级助手，
+      保持 internal + 友元能在"跨两个程序集的同一子系统"之间共享，
+      又不会把 API 面暴露给手机端之外的任何东西。
+    -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>MathPaperGenerator</_Parameter1>
+    </AssemblyAttribute>
+
+    <!--
+      ⚠️ 手机端这一条同样是**必需**的。
+
+      3D 渲染的"观感"部分有一批 `internal static` 助手：深度提示
+      （`DepthFactors` / `WithAlpha`）、坐标轴与网格配色（`AxisColor` / `GridColor`）、
+      刻度取值（`EnumerateGridValues`）以及 `RenderContext3D.Blend` / `Luminance`。
+      桌面绘制后端正是靠它们实现远近淡出与配色。
+
+      不给手机端可见性，手机端就只能**复制一份**同样的逻辑 ——
+      而两份逻辑必然分叉，表现为"同一场景在两端远近观感/配色不一致"，
+      且这种差异很难被发现（不像崩溃那样显眼）。
+    -->
+    <AssemblyAttribute Include="System.Runtime.CompilerServices.InternalsVisibleToAttribute">
+      <_Parameter1>MathPaperGenerator.Mobile</_Parameter1>
+    </AssemblyAttribute>
+  </ItemGroup>
+
+  <ItemGroup>
+    <!--
+      模型目录快照：必须与读取它的 AiModelCatalog 同处一个程序集 ——
+      它用 Assembly.GetExecutingAssembly() 读资源，资源留在桌面工程就会读不到（实测过）。
+    -->
+    <EmbeddedResource Include="Resources\models_snapshot.json" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,31 @@
+# ===== .NET / WPF 构建产物 =====
+bin/
+obj/
+
+# WPF / MSBuild 临时生成工程（曾误入库，含其它机器的绝对路径）
+*_wpftmp.csproj
+*.wpftmp.csproj
+
+# ===== 安装包产物 =====
+# Inno Setup 输出目录
+installer_output/
+# 打包用的发布目录（由 dotnet publish 生成，含 exe/dll，不应入库）
+installer/app/
+
+# ===== IDE / 编辑器 =====
+.vs/
+.idea/
+*.user
+*.suo
+*.userprefs
+
+# ===== 日志与临时文件 =====
+*.log
+*.tmp
+
+# ===== 本地源码备份 =====
+# 改动前用脚本压缩的源码快照，体积较大、不应入库
+backups/
+
+# ===== 本地规划/笔记 =====
+.codebuddy/
